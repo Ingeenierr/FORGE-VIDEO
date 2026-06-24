@@ -69,11 +69,19 @@ class VoiceAgent:
         
         # Step 3: VOICE - Convert response to speech
         print("\n[STEP 3/3] 🗣️  Speaking...")
+        # Map language codes to gTTS supported codes
+        gtts_lang_map = {
+            'en': 'en', 'ur': 'ur', 'hi': 'hi', 'es': 'es', 'fr': 'fr',
+            'de': 'de', 'it': 'it', 'pt': 'pt', 'ru': 'ru', 'ja': 'ja',
+            'ko': 'ko', 'zh': 'zh-CN', 'ar': 'ar', 'bn': 'bn'
+        }
+        gtts_lang = gtts_lang_map.get(detected_lang[:2], 'en')
+        
         output_filename = f"response_{timestamp}.mp3"
         audio_output = self.voice.speak(
             text=response_text,
             output_filename=output_filename,
-            lang=detected_lang if detected_lang in ['en', 'es', 'fr', 'de', 'it', 'pt'] else 'en'
+            lang=gtts_lang
         )
         
         if play_response:
